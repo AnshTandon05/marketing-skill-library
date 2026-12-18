@@ -1,0 +1,7 @@
+{
+  "extra_banned": ["disrupt", "best of breed"],
+  "allow": ["next-generation firewall"],
+  "needs_signoff": ["\\d+(\\.\\d+)?%\\s*uptime", "\\d+\\s*(x|times)\\s*(cheaper|faster|more)", "\\d[\\d,]*\\+?\\s*(customers|clients|deployments)"],
+  "check_em_dash": true,
+  "check_exclamation": true
+}

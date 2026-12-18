@@ -1,0 +1,25 @@
+# Serve a hand-built static page at a clean URL on an Apache + WordPress site.
+#
+# Two cases:
+#
+# 1. The folder has the same name as the URL (public_html/landing-page/index.html
+#    for /landing-page/). Nothing to add: WordPress's own rules skip real files
+#    and folders (the "!-f" and "!-d" conditions), so Apache serves the folder.
+#
+# 2. The URL must stay the same but the file lives elsewhere, e.g. you are
+#    replacing an existing WordPress page and want to keep its URL while the
+#    static build sits in /landing-page-static/. Put this ABOVE "# BEGIN WordPress":
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^landing-page/?$ /landing-page-static/index.html [L]
+</IfModule>
+
+# Asset paths: the browser still sees /landing-page/, so relative paths in the
+# HTML resolve against /landing-page/, not /landing-page-static/. Use absolute
+# paths (/landing-page-static/hero.webp) for images, CSS and PDFs in case 2.
+#
+# Test after deploying:
+#   curl -sI https://yourdomain.com/landing-page/
+#   -> 200, and no WordPress headers such as  link: <...wp-json...>
+# Then purge the CDN cache for the URL.
