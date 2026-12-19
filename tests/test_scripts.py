@@ -96,17 +96,17 @@ class UTM(unittest.TestCase):
 
 class WhatsAppClean(unittest.TestCase):
     def test_normalise(self):
-        cases = {"98450 12345": "+919845012345", "+91-98450-12345": "+919845012345", "09845012345": "+919845012345",
-                 "0091 9845012345": "+919845012345", "919845012345": "+919845012345", "+14155550123": "+14155550123"}
+        cases = {"90000 12345": "+919000012345", "+91-90000-12345": "+919000012345", "09000012345": "+919000012345",
+                 "0091 9000012345": "+919000012345", "919000012345": "+919000012345", "+14155550123": "+14155550123"}
         for raw, want in cases.items():
             self.assertEqual(wa.normalise(raw)[0], want, raw)
         self.assertEqual(wa.normalise("044 2345 6789")[1], "landline or invalid (Indian mobiles start 6-9)")
         self.assertEqual(wa.normalise("9999999999")[1], "looks fake")
-        self.assertIsNone(wa.normalise("98450")[0])
+        self.assertIsNone(wa.normalise("90000")[0])
 
     def test_clean_dedupes_and_optout(self):
-        rows = [{"p": "9845012345"}, {"p": "+91 98450 12345"}, {"p": "7000000001"}, {"p": "abc"}]
-        kept, rej = wa.clean(rows, "p", frozenset({"+917000000001"}))
+        rows = [{"p": "9000012345"}, {"p": "+91 90000 12345"}, {"p": "7000000000"}, {"p": "abc"}]
+        kept, rej = wa.clean(rows, "p", frozenset({"+917000000000"}))
         self.assertEqual(len(kept), 1)
         self.assertEqual(sorted(r["reason"] for r in rej), ["contains letters", "duplicate", "opted out"])
 
