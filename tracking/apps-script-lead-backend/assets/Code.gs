@@ -57,6 +57,6 @@ function reply_(ok, why) {
 
 /** Run once from the editor to check the sheet ID and permissions before going live. */
 function selfTest() {
-  var r = doPost({ parameter: { name: "Test Lead", email: "you+test@yourcompany.com", phone: "9876501234", company: "Test" } });
+  var r = doPost({ parameter: { name: "Test Lead", email: "you+test@yourcompany.com", phone: "9876543210", company: "Test" } });
   Logger.log(r.getContent());
 }
